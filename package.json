@@ -1,6 +1,6 @@
 {
   "name": "@saucebase/laravel-playwright",
-  "version": "v2.3.2",
+  "version": "v2.3.3",
   "description": "Laravel end-to-end testing with Playwright: create models with factories, run Artisan commands and database queries, override config and travel in time, straight from your Playwright tests. Composer and npm packages.",
   "license": "MIT",
   "repository": {
