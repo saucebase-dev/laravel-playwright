@@ -1,7 +1,7 @@
 {
     "name": "saucebase/laravel-playwright",
-    "description": "Blends Laravel and Playwright into seamless E2E tests — factories, queries, artisan commands, and time travel.",
-    "keywords": ["laravel", "playwright", "e2e", "testing", "end-to-end", "factory", "artisan", "integration-testing"],
+    "description": "Laravel end-to-end testing with Playwright: create models with factories, run Artisan commands and database queries, override config and travel in time, straight from your Playwright tests. Composer and npm packages.",
+    "keywords": ["browser-testing", "e2e-testing", "end-to-end-testing", "laravel", "laravel-package", "php", "playwright", "test-automation", "typescript", "laravel-testing", "laravel-playwright", "e2e", "model-factories", "saucebase", "time-travel", "dusk-alternative"],
     "type": "library",
     "license": "MIT",
     "homepage": "https://github.com/saucebase-dev/laravel-playwright",
