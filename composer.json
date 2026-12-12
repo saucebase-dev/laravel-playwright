@@ -4,7 +4,7 @@
     "keywords": ["browser-testing", "e2e-testing", "end-to-end-testing", "laravel", "laravel-package", "php", "playwright", "test-automation", "typescript", "laravel-testing", "laravel-playwright", "e2e", "model-factories", "saucebase", "time-travel", "dusk-alternative"],
     "type": "library",
     "license": "MIT",
-    "homepage": "https://github.com/saucebase-dev/laravel-playwright",
+    "homepage": "https://docs.saucebase.dev/development/testing/",
     "support": {
         "issues": "https://github.com/saucebase-dev/laravel-playwright/issues",
         "source": "https://github.com/saucebase-dev/laravel-playwright"

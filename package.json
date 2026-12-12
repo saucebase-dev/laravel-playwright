@@ -10,7 +10,7 @@
   "bugs": {
     "url": "https://github.com/saucebase-dev/laravel-playwright/issues"
   },
-  "homepage": "https://github.com/saucebase-dev/laravel-playwright",
+  "homepage": "https://docs.saucebase.dev/development/testing/",
   "type": "module",
   "scripts": {
     "build": "tsc && vite build",
