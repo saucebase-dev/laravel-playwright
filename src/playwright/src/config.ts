@@ -77,6 +77,10 @@ export function laravelServer(options: LaravelServerOptions = {}) {
             APP_EVENTS_CACHE: `bootstrap/cache/${env}/events.php`,
         },
         reuseExistingServer: !process.env.CI,
+        // Laravel 13.46+ runs `php -S` and its workers in their own process group, which
+        // Playwright's default SIGKILL never reaches: they keep its output pipes open and
+        // `playwright test` never exits. On SIGTERM artisan serve stops them first.
+        gracefulShutdown: { signal: 'SIGTERM' as const, timeout: 15_000 },
     };
 }
 

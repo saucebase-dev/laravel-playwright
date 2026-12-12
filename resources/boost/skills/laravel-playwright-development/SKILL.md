@@ -49,6 +49,7 @@ Chromium resolves every `*.localhost` to the machine, so with `APP_URL=http://lo
 | Symptom | Cause |
 | --- | --- |
 | `Timed out waiting ... from config.webServer` | The app answers 500 or 404 at `APP_URL`: read `storage/logs/laravel.log` for the `e2e.ERROR` line |
+| All tests pass, then `playwright test` never exits | A `webServer` without `gracefulShutdown: { signal: 'SIGTERM' }`: Playwright's `SIGKILL` misses the PHP workers `artisan serve` (Laravel 13.46+) runs in their own process group. Use `laravelServer()` or add that option |
 | 404 from `/playwright/*` | The server is not in `e2e`/`testing`, or a cached route file from another environment is in use |
 | A spec's config or time does not apply in the browser | The request bypassed the header: a custom route using `continue()`, a new context, or a host outside `laravelIsAppUrl` |
 | Tests pass alone, fail together | Shared rows (fixed emails, unique slugs): give each test unique data, or seed shared accounts once in the setup project |
