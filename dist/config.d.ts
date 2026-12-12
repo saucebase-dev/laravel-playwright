@@ -33,6 +33,10 @@ export declare function laravelServer(options?: LaravelServerOptions): {
         APP_EVENTS_CACHE: string;
     };
     reuseExistingServer: boolean;
+    gracefulShutdown: {
+        signal: "SIGTERM";
+        timeout: number;
+    };
 };
 /**
  * Whether a request goes to the app: the base URL's host or one of its subdomains,

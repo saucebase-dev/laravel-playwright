@@ -48,6 +48,13 @@ test('laravelServer keeps the developer\'s config, route and event caches out of
     assert.equal(env.APP_EVENTS_CACHE, 'bootstrap/cache/e2e/events.php');
 });
 
+test('laravelServer stops artisan serve with SIGTERM, so it takes its PHP workers down with it', () => {
+    // Laravel 13.46+ runs `php -S` and its workers in their own process group. Playwright's
+    // default SIGKILL reaches only artisan serve; the workers survive holding its output
+    // pipes, and `playwright test` never exits. On SIGTERM artisan serve stops them first.
+    assert.deepEqual(laravelServer({ cwd: e2eApp() }).gracefulShutdown, { signal: 'SIGTERM', timeout: 15_000 });
+});
+
 test('laravelServer takes its options', () => {
     const cwd = appWith({ '.env.testing': 'APP_URL=http://localhost:9000\n' });
     const server = laravelServer({ env: 'testing', host: '0.0.0.0', cwd, migrate: false });

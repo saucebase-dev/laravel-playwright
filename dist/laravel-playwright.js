@@ -1,16 +1,16 @@
 import { test as h } from "@playwright/test";
-import { existsSync as p, readFileSync as v } from "node:fs";
-import { join as u } from "node:path";
+import { existsSync as p, readFileSync as u } from "node:fs";
+import { join as v } from "node:path";
 import { parseEnv as w } from "node:util";
-function m(s = {}) {
-  const { env: t = "e2e", host: e = "127.0.0.1", workers: a = 4, cwd: r = process.cwd(), migrate: n = !0 } = s, o = u(r, `.env.${t}`);
+function g(s = {}) {
+  const { env: t = "e2e", host: e = "127.0.0.1", workers: a = 4, cwd: r = process.cwd(), migrate: n = !0 } = s, o = v(r, `.env.${t}`);
   if (!p(o))
     throw new Error(`laravelServer: .env.${t} is missing in ${r}. Create it with \`php artisan playwright:env${t === "e2e" ? "" : ` ${t}`}\` (a copy of .env with its own server and database).`);
   if (process.env.APP_ENV !== void 0 && process.env.APP_ENV !== t)
     throw new Error(
       `laravelServer: the Playwright process has APP_ENV=${process.env.APP_ENV}, so another env file was loaded and its values would override .env.${t}. Load .env.${t} instead (dotenv config({ path: '.env.${t}' })) or none.`
     );
-  const i = w(v(o, "utf8")).APP_URL;
+  const i = w(u(o, "utf8")).APP_URL;
   if (!i)
     throw new Error(`laravelServer: set APP_URL in .env.${t}, e.g. http://localhost:8100.`);
   const c = new URL(i);
@@ -35,7 +35,11 @@ function m(s = {}) {
       APP_ROUTES_CACHE: `bootstrap/cache/${t}/routes.php`,
       APP_EVENTS_CACHE: `bootstrap/cache/${t}/events.php`
     },
-    reuseExistingServer: !process.env.CI
+    reuseExistingServer: !process.env.CI,
+    // Laravel 13.46+ runs `php -S` and its workers in their own process group, which
+    // Playwright's default SIGKILL never reaches: they keep its output pipes open and
+    // `playwright test` never exits. On SIGTERM artisan serve stops them first.
+    gracefulShutdown: { signal: "SIGTERM", timeout: 15e3 }
   };
 }
 function d(s, t) {
@@ -44,7 +48,7 @@ function d(s, t) {
   const e = new URL(t).hostname;
   return s.hostname === e || s.hostname.endsWith(`.${e}`);
 }
-const l = "X-Playwright-Test", g = h.extend({
+const l = "X-Playwright-Test", m = h.extend({
   laravelBaseUrl: [void 0, { option: !0 }],
   laravelSecret: [void 0, { option: !0 }],
   laravelIsAppUrl: [void 0, { option: !0 }],
@@ -134,6 +138,6 @@ export {
   f as Laravel,
   l as TEST_HEADER,
   d as isAppUrl,
-  m as laravelServer,
-  g as test
+  g as laravelServer,
+  m as test
 };
